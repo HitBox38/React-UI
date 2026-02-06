@@ -56,6 +56,9 @@ namespace ReactUI
         [SerializeField] private int totalCoins = 0;
         [SerializeField] private GameState currentState = GameState.Playing;
 
+        [Header("Diagnostics")]
+        [SerializeField] private bool enablePerformanceLogging = true;
+
         /// <summary>
         /// The total number of coins collected in the game.
         /// </summary>
@@ -101,6 +104,11 @@ namespace ReactUI
         {
             totalCoins = 0;
             currentState = GameState.Playing;
+
+            if (enablePerformanceLogging)
+            {
+                PerformanceLogger.EnsureExists();
+            }
 
             Debug.Log("[GameManager] Initialized. Ready for React UI connection.");
         }
