@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using ReactUI.Bridge;
 
 namespace ReactUI
 {
@@ -59,6 +60,11 @@ namespace ReactUI
         [Header("Diagnostics")]
         [SerializeField] private bool enablePerformanceLogging = true;
 
+        [Header("React Overlay (WebGL)")]
+        [SerializeField] private bool enableReactBridge = true;
+
+        private ReactBridge reactBridge;
+
         /// <summary>
         /// The total number of coins collected in the game.
         /// </summary>
@@ -108,6 +114,13 @@ namespace ReactUI
             if (enablePerformanceLogging)
             {
                 PerformanceLogger.EnsureExists();
+            }
+
+            if (enableReactBridge)
+            {
+                // Cache the bridge reference so we don't do repeated scene searches.
+                // This also reduces setup footguns by auto-creating the bridge when missing.
+                reactBridge = ReactBridge.EnsureExists();
             }
 
             Debug.Log("[GameManager] Initialized. Ready for React UI connection.");
@@ -189,12 +202,14 @@ namespace ReactUI
         /// </summary>
         private void BroadcastStateToUI()
         {
-            // Future implementation:
-            // WebSocketServer.Send(JsonUtility.ToJson(GetStateForUI()));
+            if (!enableReactBridge) return;
 
-            // For now, just log that we would send data
-            // Uncomment the line below for verbose logging during development:
-            // Debug.Log($"[GameManager] Would broadcast to React UI: {JsonUtility.ToJson(GetStateForUI())}");
+            if (reactBridge == null)
+            {
+                reactBridge = ReactBridge.EnsureExists();
+            }
+
+            reactBridge.BroadcastState(GetStateForUI());
         }
 
         #endregion

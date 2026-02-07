@@ -77,3 +77,8 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 /.idea
+
+# React UI (Vite)
+/react-ui/node_modules/
+/react-ui/dist/
+/react-ui/public/unity-build/
